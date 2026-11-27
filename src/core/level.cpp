@@ -125,19 +125,22 @@ bool loadBuildingMap(const char* filename, char horizontalConn[NUM_FLOORS][ROOMS
 return 1;
 }
 
-bool loadInitialState(const char* filename, int& playerFloor, int& playerRoom, int& energy, int& time, int& score, char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft){
-	(void)playerFloor;
-	(void)playerRoom;
-	(void)inventory;
-	int toNumber(const char* text){
+int toNumber(const char* text){
 	int n = 0;
 	for (int i = 0; text[i] != '\0'; i++){
-		if (text[i] >= '0' && text[i] <= 9){
+		if (text[i] >= '0' && text[i] <= '9'){
 			n = n * 10 + (text[i] - '0');
 		}
 	}
 	return n;
 }
+
+bool loadInitialState(const char* filename, int& playerFloor, int& playerRoom, int& energy, int& time, int& score, char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft){
+	playerFloor = 1;
+	playerRoom = 1;
+	for (int i = 0; i < MAX_INVENTORY_CAPACITY; i++){
+		inventory[i] = ENT_NONE;
+	}
 	ifstream file(filename);
 	if (!file){
 		return 0;
@@ -174,13 +177,13 @@ bool loadInitialState(const char* filename, int& playerFloor, int& playerRoom, i
 			v++;
 		}
 		value[v] = '\0';  
-		trimWhitespace(key)
-		trimWhitespace(value)
+		trimWhitespace(key);
+		trimWhitespace(value);
 		if (stringEquals(key, "INITIAL_ENERGY")){
 			energy = toNumber(value);
 		}
 		if (stringEquals(key, "INITIAL_TIME")){
-			energy = toNumber(value);
+			time = toNumber(value);
 		}
 		if (stringEquals(key, "INITIAL_SCORE")){
 			score = toNumber(value);
@@ -210,8 +213,4 @@ bool loadInitialState(const char* filename, int& playerFloor, int& playerRoom, i
 	energy = clampInt(energy, 0, MAX_ENERGY);
 	time = clampInt(time, 0, MAX_TIME);
 	return 1;
-}
-
-bool loadBuildingMap(const char* filename, char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]){
-	
 }
