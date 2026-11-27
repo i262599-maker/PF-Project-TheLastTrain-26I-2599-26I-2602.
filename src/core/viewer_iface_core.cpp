@@ -56,6 +56,58 @@ void renderAsciiBuilding(int playerFloor, int playerRoom){
   }
 }
 
+const char* getObjectiveName(int index){
+  if (index == OBJ_MASTER_KEY){
+    return "Master Key collected";
+  }
+  if (index == OBJ_CLUE_4){
+    return "Clue digit 4 found";
+  }
+  if (index == OBJ_CLUE_2){
+    return "Clue digit 2 found";
+  }
+  if (index == OBJ_CLUE_7){
+    return "Clue digit 7 found";
+  }
+  if (index == OBJ_CABINET_UNLOCKED){
+    return "Cabinet unlocked";
+  }
+  if (index == OBJ_TRAIN_KEY){
+    return "Train Key acquired";
+  }
+  if (index == OBJ_FUSE_COLLECTED){
+    return "Fuse collected";
+  }
+  if (index == OBJ_FUSE_INSTALLED){
+    return "Fuse installed";
+  }
+  if (index == OBJ_LIFT_PASS){
+    return "Lift Pass collected";
+  }
+  if (index == OBJ_LIFT2_ACTIVE){
+    return "Lift 2 active";
+  }
+  if (index == OBJ_PASSENGER_RESCUED){
+    return "Passenger rescued";
+  }
+  if (index == OBJ_CAT_CARRIER){
+    return "Cat Carrier collected";
+  }
+  if (index == OBJ_CAT_SECURED){
+    return "Cat secured";
+  }
+  if (index == OBJ_TRAIN_PREPARED){
+    return "Train prepared";
+  }
+  if (index == OBJ_MISSION_WON){
+    return "Mission won";
+  }
+  if (index == OBJ_MISSION_FAILED){
+    return "Mission failed";
+  }
+  return "Unknown";
+}
+
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]){
   cout << "Objectives:" << endl;
   for(int i = 0; i < NUM_OBJECTIVES; i++){
@@ -65,6 +117,6 @@ void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]){
     else{
       cout << "[ ]";
     }
-    cout << objectives[i] << endl;
+    cout << " " << getObjectiveName(i) << endl;
   }
 }
