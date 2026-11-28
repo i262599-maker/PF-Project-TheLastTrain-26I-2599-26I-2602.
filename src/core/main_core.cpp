@@ -7,18 +7,14 @@
 
 int main() {
 
-    ifstream = file1("building.txt")
-    string line;
-    while (getline(file1, line)){
-        cout << file1;}
-    // Player State Primitives
+        // Player State Primitives
     int playerFloor = 1;
     int playerRoom = 1;
     int energy = INITIAL_ENERGY;
     int time = INITIAL_TIME;
     int score = INITIAL_SCORE;
     
-    char inventory[/MAX_INVENTORY_CAPACITY];
+    char inventory[MAX_INVENTORY_CAPACITY];
     int inventoryCount = 0;
     int emergencyTripsLeft = 0;
 
