@@ -22,7 +22,7 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
       cout << " " << getEntityName(inventory[i]) << endl;
     }
   }
-  cout << "-----------" << endl;
+  cout << "-----------------" << endl;
 }
 
 void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCount){
@@ -64,6 +64,19 @@ void renderAsciiBuilding(int playerFloor, int playerRoom){
       }
     }
     cout << line << endl;
+  }
+  cout << "Mini-Map" << endl;
+  for(int floor = NUM_FLOORS; floor >= 1; floor--){
+    cout << "Floor" << floor << " ";
+    for(int room = 1; room <= ROOMS_PER_FLOOR; room++){
+      if(floor == playerFloor && room == playerRoom){
+        cout << "[P]";
+      }
+      else{
+        cout << "[ ]";
+      }
+    }
+    cout << endl;
   }
 }
 
