@@ -2,6 +2,7 @@
 #include "util.h"
 #include "level.h"
 #include <iostream>
+#include <fstream>
 using namespace std;
 
 // Terminal UI and dashboard rendering using primitive parameters
@@ -42,17 +43,27 @@ void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][
 }
 
 void renderAsciiBuilding(int playerFloor, int playerRoom){
-  for(int floor = NUM_FLOORS; floor >= 1; floor--){
-    cout << "F" << floor << " ";
-    for(int room = 1; room <= ROOMS_PER_FLOOR; room++){
-      if(floor == playerFloor && room == playerRoom){
-        cout << "[P]";
-      }
-      else{
-        cout << "[ ]";
+  ifstream file("data/building.txt");
+  if (!file){
+    return;
+  }
+  char line[MAX_LINE_LEN];
+  while (file.getline(line, MAX_LINE_LEN)){
+    if (line[0] == 'D' && line[1] == ' '){
+      break;
+    }
+    if (line[10] == 'F' && line[11] >= '1' && line[11] <= '5'){
+      int floor = line[11] - '0';
+      if (floor == playerFloor && playerRoom >= 1 && playerRoom <= ROOMS_PER_FLOOR){
+        int start = 10 + 12 * (playerRoom - 1);
+        line[start]     = ' ';
+        line[start + 1] = 'Y';
+        line[start + 2] = 'O';
+        line[start + 3] = 'U';
+        line[start + 4] = ' ';
       }
     }
-    cout << endl;
+    cout << line << endl;
   }
 }
 
