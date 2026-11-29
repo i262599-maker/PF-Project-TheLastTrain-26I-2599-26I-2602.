@@ -42,19 +42,36 @@ void renderRoomDetails(int floor, int room, const char roomEntities[NUM_FLOORS][
   }
 }
 
-void renderAsciiBuilding(int playerFloor, int playerRoom){
+void renderAsciiBuildingLive(int playerFloor, int playerRoom, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], const int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]){
   ifstream file("data/building.txt");
   if (!file){
+    renderAsciiBuilding(playerFloor, playerRoom);
     return;
   }
   char line[MAX_LINE_LEN];
+  bool itemRow = false;
+  int labelFloor = 0;
   while (file.getline(line, MAX_LINE_LEN)){
     if (line[0] == 'D' && line[1] == ' '){
       break;
     }
-    if (line[10] == 'F' && line[11] >= '1' && line[11] <= '5'){
-      int floor = line[11] - '0';
-      if (floor == playerFloor && playerRoom >= 1 && playerRoom <= ROOMS_PER_FLOOR){
+    if (itemRow){
+      for (int r = 0; r < ROOMS_PER_FLOOR; r++){
+        for (int col = 9 + 12 * r; col <= (19 + 12 * r) && line[col] != '\0'; col++){
+          line[col] = ' ';
+        }
+        for (int i = 0; i < entityCounts[labelFloor - 1][r] && i < MAX_ENTITIES_PER_ROOM; i++){
+          int col = 10 + 12 * r + 2 * i;
+          if (line[col] != '\0'){
+            line[col] = roomEntities[labelFloor - 1][r][i];
+          }
+        }
+      }
+      itemRow = false;
+    }
+    else if (line[10] == 'F' && line[11] >= '1' && line[11] <= '5'){
+      labelFloor = line[11] - '0';
+      if (labelFloor == playerFloor && playerRoom >= 1 && playerRoom <= ROOMS_PER_FLOOR){
         int start = 10 + 12 * (playerRoom - 1);
         line[start]     = ' ';
         line[start + 1] = 'Y';
@@ -62,9 +79,13 @@ void renderAsciiBuilding(int playerFloor, int playerRoom){
         line[start + 3] = 'U';
         line[start + 4] = ' ';
       }
+      itemRow = true;
     }
     cout << line << endl;
   }
+}
+
+void renderAsciiBuilding(int playerFloor, int playerRoom){
   cout << "Mini-Map" << endl;
   for(int floor = NUM_FLOORS; floor >= 1; floor--){
     cout << "Floor" << floor << " ";
