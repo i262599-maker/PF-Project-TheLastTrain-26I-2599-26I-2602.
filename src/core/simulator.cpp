@@ -269,7 +269,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
     renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
     renderAsciiBuildingLive(playerFloor, playerRoom, roomEntities, entityCounts);
     renderAsciiBuilding(playerFloor, playerRoom);
-    cout << "Command (move, inspect, collect, use, unlock, status, legend, help,quit): ";
+    cout << "Command (move, inspect, collect, use, unlock, status, save, legend, help, quit): ";
     cin >> command;
     if(!cin){
       objectives[OBJ_MISSION_FAILED] = 1;
@@ -311,6 +311,14 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
     else if(stringEquals(command, "status")){
       renderObjectivesChecklist(objectives);
     }
+    else if(stringEquals(command, "save")){
+      if(saveGameStateToFile("out/savegame.txt", playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts)){
+        cout << "Game saved." << endl;
+      }
+      else{
+        cout << "Save failed." << endl;
+      }
+  }
     else if(stringEquals(command, "legend")){
       const char symbols[] = {ENT_MASTER_KEY, ENT_ENERGY_PACK, ENT_EMERGENCY_TOOLKIT, ENT_CLUE_4, ENT_FUSE, ENT_CAT, ENT_CONTROL_PANEL, ENT_LIFT_PASS, ENT_PASSENGER, ENT_MEDICAL_KIT, ENT_EMERGENCY_CARD, ENT_CLUE_2, ENT_CLUE_7, ENT_CABINET_TRAIN_KEY, ENT_CAT_CARRIER, ENT_OBSERVATION_TOKEN};
       cout << "Symbols:" << endl;
