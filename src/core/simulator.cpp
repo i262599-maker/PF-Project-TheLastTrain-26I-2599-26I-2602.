@@ -11,6 +11,8 @@ using namespace std;
 const char CONN_LIFT1 = 'T';
 const char CONN_LIFT2 = 'X';
 // Modular simulation loop using primitive variables
+void renderAsciiBuildingLive(int playerFloor, int playerRoom, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], const int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]);
+
 bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIVES]){
   if (objectives[OBJ_MISSION_WON] == 1){
         return 1;
@@ -265,8 +267,9 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
     lift2Operational = objectives[OBJ_FUSE_INSTALLED] && objectives[OBJ_LIFT_PASS];
     objectives[OBJ_LIFT2_ACTIVE] = lift2Operational;
     renderDashboard(playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, emergencyTripsLeft);
+    renderAsciiBuildingLive(playerFloor, playerRoom, roomEntities, entityCounts);
     renderAsciiBuilding(playerFloor, playerRoom);
-    cout << "Command (move, inspect, collect, use, unlock, status, legend, quit): ";
+    cout << "Command (move, inspect, collect, use, unlock, status, legend, help,quit): ";
     cin >> command;
     if(!cin){
       objectives[OBJ_MISSION_FAILED] = 1;
@@ -315,6 +318,24 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
         cout << " " << symbols[i] << " " << getEntityName(symbols[i]) << endl;
       }
       cout << " " << "D door" << endl << " " <<  "W window" << endl << " " << "L locked door" << " " <<  "# wall" << endl;
+    }
+    else if(stringEquals(command, "help")){
+      cout << endl;
+      cout << "===============THE LAST TRAIN=================" << endl;
+      cout << "-------------------------------------------" << endl;
+      cout << "The last train of the night leaves in minutes." << endl;
+      cout << "A power failure has frozen the station: the" << endl;
+      cout << "lifts are dead, the cabinet holding the Train" << endl;
+      cout << "Key is sealed, and the building is empty..." << endl;
+      cout << "almost. Somewhere inside, an injured passenger" << endl;
+      cout << "waits for help, and a frightened cat is" << endl;
+      cout << "trapped behind a window." << endl;
+      cout << endl;
+      cout << "Your strength and time are running out. Find" << endl;
+      cout << "the Master Key, restore the lift, piece together" << endl;
+      cout << "the code, and reach Platform F5-R2 before the" << endl;
+      cout << "train leaves without you." << endl;
+      cout << "-------------------------------------------" << endl << endl;
     }
     else if(stringEquals(command, "quit")){
       objectives[OBJ_MISSION_FAILED] = 1;
