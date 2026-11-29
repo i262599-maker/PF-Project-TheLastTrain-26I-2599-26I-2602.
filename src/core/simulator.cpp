@@ -275,6 +275,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       objectives[OBJ_MISSION_FAILED] = 1;
       break;
     }
+    clearScreen();
     if(stringEquals(command, "move")){
       cin >> targetFloor;
       cin >> targetRoom;
