@@ -60,10 +60,20 @@ void renderAsciiBuildingLive(int playerFloor, int playerRoom, const char roomEnt
         for (int col = 9 + 12 * r; col <= (19 + 12 * r) && line[col] != '\0'; col++){
           line[col] = ' ';
         }
+        int drawn = 0;
         for (int i = 0; i < entityCounts[labelFloor - 1][r] && i < MAX_ENTITIES_PER_ROOM; i++){
-          int col = 10 + 12 * r + 2 * i;
-          if (line[col] != '\0'){
-            line[col] = roomEntities[labelFloor - 1][r][i];
+          bool seen = false;
+          for (int j = 0; j < i; j++){
+            if (roomEntities[labelFloor - 1][r][j] == roomEntities[labelFloor - 1][r][i]){
+              seen = true;
+            }
+          }
+          if (!seen){
+            int col = 10 + 12 * r + 2 * drawn;
+            if (line[col] != '\0'){
+              line[col] = roomEntities[labelFloor - 1][r][i];
+            }
+            drawn++;
           }
         }
       }
