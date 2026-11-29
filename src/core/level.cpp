@@ -116,13 +116,23 @@ bool loadBuildingMap(const char* filename, char horizontalConn[NUM_FLOORS][ROOMS
 						if (entityCounts[floor-1][r] < MAX_ENTITIES_PER_ROOM){
 							roomEntities[floor-1][r][entityCounts[floor-1][r]] = line[col];
 							entityCounts[floor-1][r]++;
-					        }
+					    }
 					}
 				}
 			}
 		}
 	}
-return 1;
+	int packs = 0;
+	for (int i = 0; i < entityCounts[0][3]; i++){
+  		if (roomEntities[0][3][i] == ENT_ENERGY_PACK){
+    		packs++;
+  		}
+	}
+	if (packs == 1 && entityCounts[0][3] < MAX_ENTITIES_PER_ROOM){
+  		roomEntities[0][3][entityCounts[0][3]] = ENT_ENERGY_PACK;
+  		entityCounts[0][3]++;
+	}
+	return 1;
 }
 
 int toNumber(const char* text){
