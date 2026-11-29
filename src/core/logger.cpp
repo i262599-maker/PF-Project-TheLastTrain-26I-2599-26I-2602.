@@ -5,6 +5,8 @@
 using namespace std;
 // namespace name
 // State Persistence using primitive variables
+const char* getObjectiveName(int index);
+
 bool saveGameStateToFile(const char* filename, int playerFloor, int playerRoom, int energy, int time, int score, const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount, const bool objectives[NUM_OBJECTIVES], int emergencyTripsLeft, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], const int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
     ofstream savegame(filename);
@@ -112,27 +114,30 @@ void writeGameSummaryReport(const char* filename, int score, int remainingEnergy
                 cout<<"ERROR: File is not opened"<<endl;
                 return;
             }
-            summary << "Score is: "<< score << endl;
+            summary << "THE LAST TRAIN GAME SUMMARY." << endl;
+            if (victory == true){
+              summary << "VICTORY" << endl;
+            }
+            else if (victory == false){
+              summary << "DEFEAT" << endl;
+            }
+            summary << "Final Score is: "<< score << endl;
             summary <<"Remaining Energy: "<< remainingEnergy << endl;
-            summary << "Remaining time "<<remainingTime << endl;
-            for (int i = 0 ; i < NUM_OBJECTIVES ; i++)
+            summary <<"Remaining time: "<<remainingTime << endl;
+            summary << "==========================================" << endl;
+            int completed = 0;
+            for (int i = 0 ; i < NUM_OBJECTIVES - 2; i++)
             {
                 if(objectives[i] == true)
                 {
-                    summary<<i<<": done"<<endl;
+                    summary<< (i + 1) <<": [X] "<< getObjectiveName(i) <<endl;
+                    completed = completed + 1;
                 }
                 else 
                 {
-                    summary<<i<<": Not done "<<endl;
+                    summary << (i + 1) <<": [ ] "<< getObjectiveName(i) <<endl;
                 }
             }
-            if(victory)
-            {
-                summary << "Victory" << endl;
-            }
-            else 
-            {
-                summary << "Defeat" << endl;
-            }
-        }
+            summary <<"Number of Objectives completed: " << completed << " / " <<   (NUM_OBJECTIVES - 2) << endl;
+}
 // File persistence for savegame.txt and game_summary.txt using primitive variables
