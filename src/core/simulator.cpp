@@ -326,7 +326,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
       for(int i = 0; i < 16; i++){
         cout << " " << symbols[i] << " " << getEntityName(symbols[i]) << endl;
       }
-      cout << " " << "D door" << endl << " " <<  "W window" << endl << " " << "L locked door" << " " <<  "# wall" << endl;
+      cout << " " << "D door" << endl << " " <<  "W window" << endl << " " << "L locked door" << " " <<  "# wall" << endl << " " << "S1 Staircase connecting F1-R1 and F2-R1" << endl << " " << "S2 Staircase connecting F2-R1 and F3-R1" << endl << " " << "S3 = Staircase connecting F4-R1 and F5-R1" << endl << " " << "L1 = Lift 1 (Floors 1 and 2)" << endl << " " << "L2  Lift 2 (Floors 2, 4 and 5)" << endl;
     }
     else if(stringEquals(command, "help")){
       cout << endl;
