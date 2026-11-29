@@ -34,10 +34,24 @@ int main() {
         return 1;
     }
 
-    if (!loadInitialState(initStateFile, playerFloor, playerRoom, energy, time, score,
-                          inventory, inventoryCount, objectives, emergencyTripsLeft)) {
-        std::cerr << "Error: Could not load " << initStateFile << "\n";
-        return 1;
+    char answer = 'n';
+    std::cout << "Resume saved game? (y/n): ";
+    if (!(std::cin >> answer)) { answer = 'n'; }
+
+    bool resumed = false;
+    if (answer == 'y' || answer == 'Y') {
+        resumed = loadGameStateFromFile("out/savegame.txt", playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts);
+        if (!resumed) {
+            std::cout << "No valid save found, starting a new game.\n";
+            loadBuildingMap(mapFile, horizontalConn, roomEntities, entityCounts);
+        }
+    }
+
+    if (!resumed) {
+        if (!loadInitialState(initStateFile, playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, objectives, emergencyTripsLeft)) {
+            std::cerr << "Error: Could not load " << initStateFile << "\n";
+            return 1;
+        }
     }
 
     std::cout << "===========================================\n";
